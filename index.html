@@ -3,91 +3,150 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Athena Library | Premium Study Hub</title>
+    <title>Athena Library | Premium Study Sanctuary</title>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 
     <style>
         /* ================= VARIABLES ================= */
         :root {
-            --primary: #0f172a;       /* Dark Slate */
-            --secondary: #334155;     /* Lighter Slate */
-            --accent: #d97706;        /* Premium Gold */
-            --bg-light: #f8fafc;
+            /* Palette - Slate & Gold */
+            --primary-dark: #0f172a;   /* Deep Slate */
+            --primary-light: #1e293b;  /* Lighter Slate */
+            --accent: #d97706;         /* Gold/Amber */
+            --accent-hover: #b45309;
+            --text-main: #334155;
+            --text-light: #64748b;
             --white: #ffffff;
-            --text-gray: #64748b;
-            --font-main: 'Outfit', sans-serif;
-            --font-head: 'Playfair Display', serif;
+            --bg-light: #f8fafc;
+            
+            /* Dimensions */
             --nav-height: 80px;
+            
+            /* Effects */
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-glow: 0 0 20px rgba(217, 119, 6, 0.3);
+            --glass: rgba(255, 255, 255, 0.95);
+            --glass-blur: blur(12px);
+            
+            /* Transitions */
+            --ease: cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* ================= RESET ================= */
+        /* ================= RESET & BASE ================= */
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
         html { scroll-behavior: smooth; }
         
         body {
-            font-family: var(--font-main);
+            font-family: 'Outfit', sans-serif;
             background-color: var(--white);
-            color: var(--secondary);
-            line-height: 1.7;
+            color: var(--text-main);
+            line-height: 1.6;
             overflow-x: hidden;
         }
 
-        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--primary-dark); }
+        a { text-decoration: none; transition: all 0.3s var(--ease); }
         ul { list-style: none; }
-        img { width: 100%; display: block; }
-        
-        /* ================= UTILITIES ================= */
-        .container { 
-            max-width: 1280px; 
-            margin: 0 auto; 
-            padding: 0 20px; 
+        img { max-width: 100%; display: block; }
+
+        /* ================= UTILITY CLASSES ================= */
+        /* Responsive Container */
+        .container {
+            width: 100%;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+            margin-left: auto;
+            margin-right: auto;
         }
         
-        .section-padding { padding: 90px 0; }
-        
-        .btn {
+        /* Breakpoints for Container */
+        @media (min-width: 640px) { .container { max-width: 640px; } }
+        @media (min-width: 768px) { .container { max-width: 768px; } }
+        @media (min-width: 1024px) { .container { max-width: 1024px; } }
+        @media (min-width: 1280px) { .container { max-width: 1280px; } }
+
+        .section-padding {
+            padding-top: clamp(60px, 8vw, 100px);
+            padding-bottom: clamp(60px, 8vw, 100px);
+        }
+
+        .text-center { text-align: center; }
+        .text-accent { color: var(--accent); }
+        .bg-gray { background-color: var(--bg-light); }
+
+        /* Section Headers */
+        .section-header {
+            margin-bottom: clamp(40px, 5vw, 60px);
+            position: relative;
+            z-index: 1;
+        }
+        .section-header h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 10px;
             display: inline-block;
-            padding: 14px 30px;
+        }
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
             border-radius: 50px;
             font-weight: 600;
+            font-size: 1rem;
             cursor: pointer;
-            transition: 0.3s;
-            text-align: center;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
         }
 
         .btn-primary {
             background: var(--accent);
             color: white;
-            border: 2px solid var(--accent);
-            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3);
+            border: none;
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4);
         }
-        
-        .btn-primary:hover { background: #b45309; border-color: #b45309; transform: translateY(-2px); }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(217, 119, 6, 0.5);
+        }
 
         .btn-outline {
             background: transparent;
             border: 2px solid white;
             color: white;
         }
-        
-        .btn-outline:hover { background: white; color: var(--primary); }
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary-dark);
+        }
 
-        .section-header { text-align: center; margin-bottom: 60px; max-width: 800px; margin-left: auto; margin-right: auto; }
-        .section-header h3 { color: var(--accent); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 3px; margin-bottom: 10px; font-weight: 700; }
-        .section-header h2 { font-family: var(--font-head); font-size: 2.8rem; color: var(--primary); margin-bottom: 15px; }
-        
         /* ================= NAVIGATION ================= */
         nav {
             position: fixed;
             top: 0;
+            left: 0;
             width: 100%;
             height: var(--nav-height);
             z-index: 1000;
-            transition: 0.3s;
+            transition: all 0.3s var(--ease);
             display: flex;
             align-items: center;
         }
@@ -95,369 +154,709 @@
         nav.scrolled {
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            box-shadow: var(--shadow-sm);
+            height: 70px; /* Slight shrink on scroll */
         }
 
-        nav.scrolled .logo, nav.scrolled .nav-links a, nav.scrolled .hamburger { color: var(--primary); }
-
-        .nav-content {
+        .nav-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
             width: 100%;
         }
 
-        .logo { font-family: var(--font-head); font-size: 1.6rem; font-weight: 700; color: white; display: flex; align-items: center; gap: 8px; z-index: 1001; }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1001;
+        }
         .logo i { color: var(--accent); }
+        
+        nav.scrolled .logo { color: var(--primary-dark); }
 
-        .nav-links { display: flex; gap: 30px; align-items: center; }
-        .nav-links a { color: rgba(255,255,255,0.9); font-weight: 500; font-size: 0.95rem; }
-        .nav-links a:hover { color: var(--accent); }
+        /* Desktop Menu */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
 
-        /* The Close Button (Hidden by default on Desktop) */
-        .mobile-close-btn { display: none; }
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .nav-link:hover { color: var(--accent); }
 
-        .hamburger { display: none; color: white; font-size: 1.5rem; cursor: pointer; z-index: 1001; }
+        nav.scrolled .nav-link { color: var(--primary-dark); }
+        nav.scrolled .nav-link:hover { color: var(--accent); }
+
+        /* Mobile Toggle */
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        nav.scrolled .hamburger { color: var(--primary-dark); }
+
+        /* Responsive Nav Logic */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 350px;
+                height: 100vh;
+                background: white;
+                flex-direction: column;
+                justify-content: center;
+                gap: 30px;
+                box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+                transition: right 0.4s var(--ease);
+                padding: 40px;
+            }
+            .nav-menu.active { right: 0; }
+            .nav-link { color: var(--primary-dark); font-size: 1.2rem; }
+            .hamburger { display: block; }
+            
+            /* Overlay when menu is open */
+            .overlay {
+                position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+                background: rgba(0,0,0,0.5); opacity: 0; pointer-events: none;
+                transition: 0.3s; z-index: 1000;
+            }
+            .overlay.active { opacity: 1; pointer-events: all; }
+        }
 
         /* ================= HERO SECTION ================= */
         .hero {
             min-height: 100vh;
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=928&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.7)),
+                        url('https://images.unsplash.com/photo-1532012197267-da84d127e765?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
             background-size: cover;
             background-position: center;
-            background-attachment: fixed;
+            background-attachment: fixed; /* Parallax */
             display: flex;
             align-items: center;
-            color: white;
+            position: relative;
             padding-top: var(--nav-height);
         }
 
+        .hero-content {
+            color: white;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 0.2s;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
         .hero h1 {
-            font-family: var(--font-head);
-            font-size: 4rem;
+            font-size: clamp(2.5rem, 6vw, 5rem);
             line-height: 1.1;
             margin-bottom: 25px;
-        }
-        
-        .hero p { font-size: 1.15rem; color: #cbd5e1; margin-bottom: 35px; max-width: 600px; }
-        .hero-btns { display: flex; gap: 15px; }
-
-        /* ================= ABOUT GRID ================= */
-        .about-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
-        
-        .about-img-group { position: relative; }
-        .main-img { border-radius: 20px; box-shadow: 0 25px 50px rgba(0,0,0,0.15); }
-        .sub-img {
-            position: absolute; bottom: -40px; right: -40px; width: 60%;
-            border: 8px solid var(--white); border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            color: white;
         }
 
-        .check-list li { display: flex; gap: 15px; margin-bottom: 15px; align-items: center; font-size: 1.05rem; }
-        .check-list i { color: var(--accent); background: rgba(217, 119, 6, 0.1); padding: 8px; border-radius: 50%; font-size: 0.9rem; }
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: #cbd5e1;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
 
-        /* ================= AMENITIES & PRICING (BEAUTIFUL CARDS) ================= */
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px; }
-        
-        /* Common Card Styling */
-        .card-box {
-            background: white;
-            padding: 40px 30px;
-            border-radius: 16px;
-            /* Default subtle border */
-            border: 1px solid rgba(0, 0, 0, 0.08); 
-            /* Prepare bottom border for hover effect */
-            border-bottom: 4px solid transparent; 
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ================= STATS STRIP ================= */
+        .stats-strip {
+            background: var(--primary-dark);
+            padding: 40px 0;
+            color: white;
+            margin-top: -1px; /* Fix any gap lines */
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
             text-align: center;
-            transition: all 0.4s ease;
+        }
+        @media (min-width: 768px) {
+            .stats-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+        .stat-item h4 { font-size: 2.5rem; color: var(--accent); margin-bottom: 5px; }
+        .stat-item p { font-size: 0.9rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* ================= ABOUT SECTION ================= */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        @media (min-width: 992px) {
+            .about-grid { grid-template-columns: 1fr 1fr; gap: 80px; }
+        }
+
+        .about-img-wrapper {
             position: relative;
         }
-
-        /* Hover Effect for Cards */
-        .card-box:hover {
-            transform: translateY(-10px);
-            /* Accent color on bottom border */
-            border-bottom-color: var(--accent); 
-            /* Soft shadow */
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08); 
+        .about-img-main {
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
         }
-        
-        .icon-box {
-            width: 70px;
-            height: 70px;
-            margin: 0 auto 25px auto;
-            background: var(--bg-light);
-            border-radius: 50%;
+        .about-img-small {
+            position: absolute;
+            bottom: -30px;
+            right: -20px;
+            width: 50%;
+            border-radius: 15px;
+            border: 8px solid white;
+            box-shadow: var(--shadow-lg);
+            display: none; /* Hidden on mobile */
+        }
+        @media (min-width: 640px) { .about-img-small { display: block; } }
+
+        .feature-list li {
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+        }
+        .feature-list i {
             color: var(--accent);
-            transition: 0.3s;
+            background: rgba(217, 119, 6, 0.1);
+            padding: 10px;
+            border-radius: 50%;
         }
 
-        .card-box:hover .icon-box {
-            background: var(--accent);
-            color: white;
-            transform: rotateY(180deg);
+        /* ================= FACILITIES GRID ================= */
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
         }
 
-        .card-box h4 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-
-        /* Pricing Specifics */
-        .price-card { 
-            display: flex; 
-            flex-direction: column; 
-            justify-content: space-between;
-        }
-
-        /* Featured Plan Card */
-        .price-card.featured { 
-            background: var(--primary); 
-            color: white; 
-            border: none; 
-            box-shadow: 0 25px 50px rgba(15, 23, 42, 0.25);
-            transform: scale(1.05);
-            z-index: 2;
-        }
-        .price-card.featured:hover {
-            transform: scale(1.05) translateY(-5px);
-            border-bottom: none; /* No bottom border for dark card */
-        }
-        
-        .price-card.featured .icon-box { background: rgba(255,255,255,0.1); color: var(--accent); }
-        .price-card.featured h4 { color: white; }
-        .price-card.featured p { color: #94a3b8; }
-        
-        .price-amount { 
-            font-size: 3rem; 
-            font-weight: 700; 
-            font-family: var(--font-head); 
-            color: var(--primary); 
-            margin: 15px 0; 
-        }
-        .price-card.featured .price-amount { color: var(--accent); }
-
-        /* ================= CONTACT ================= */
-        .contact-container {
-            background: white; 
-            border-radius: 24px; 
-            overflow: hidden;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.08);
+        .facility-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
             border: 1px solid rgba(0,0,0,0.05);
-            display: flex;
+            text-align: center;
+            transition: all 0.3s var(--ease);
+            box-shadow: var(--shadow-sm);
         }
-        .contact-info, .contact-form { padding: 60px; flex: 1; }
-        
-        .contact-info { 
-            background: var(--primary); 
-            color: white; 
+
+        .facility-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .facility-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        /* ================= PRICING ================= */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        @media (min-width: 768px) { .pricing-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .pricing-grid { grid-template-columns: repeat(3, 1fr); } }
+
+        .price-card {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            transition: all 0.3s var(--ease);
             display: flex;
             flex-direction: column;
-            justify-content: center;
+        }
+
+        .price-card.featured {
+            background: var(--primary-dark);
+            color: white;
+            transform: scale(1);
+            box-shadow: var(--shadow-lg);
+            border: none;
+        }
+        @media (min-width: 1024px) { .price-card.featured { transform: scale(1.05); z-index: 2; } }
+
+        .price-card.featured h4, .price-card.featured .price { color: white; }
+        .price-card.featured .text-gray { color: #cbd5e1; }
+        .price-card.featured li { border-bottom-color: rgba(255,255,255,0.1); }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin: 20px 0;
+            font-family: 'Playfair Display', serif;
+        }
+        .price span { font-size: 1rem; color: var(--text-light); font-weight: 400; font-family: 'Outfit', sans-serif; }
+
+        .card-features { margin-bottom: 30px; flex-grow: 1; }
+        .card-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-features i { color: var(--accent); }
+
+        /* ================= CONTACT ================= */
+        .contact-box {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+        }
+        @media (min-width: 992px) { .contact-box { flex-direction: row; } }
+
+        .contact-info {
+            background: var(--primary-dark);
+            color: white;
+            padding: 50px;
+            flex: 1;
+            position: relative;
+            overflow: hidden;
         }
         
-        .form-group { margin-bottom: 25px; }
-        .form-group input, .form-group textarea, .form-group select {
-            width: 100%; padding: 15px; 
-            border: 1px solid #e2e8f0; 
-            border-radius: 8px;
-            font-family: inherit; 
+        /* Decorative circle */
+        .contact-info::after {
+            content: ''; position: absolute; top: -50px; right: -50px;
+            width: 200px; height: 200px; border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .contact-detail i {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-top: 5px;
+        }
+
+        .contact-form { padding: 50px; flex: 1.2; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
             background: #f8fafc;
             transition: 0.3s;
         }
-        .form-group input:focus, .form-group textarea:focus {
+        .form-control:focus {
             outline: none;
             border-color: var(--accent);
             background: white;
             box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.1);
         }
 
-        /* ================= FOOTER ================= */
-        footer { background: #020617; color: #94a3b8; padding: 70px 0 25px; border-top: 1px solid #1e293b; }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 50px; margin-bottom: 50px; }
-        .footer-bottom { text-align: center; border-top: 1px solid #1e293b; padding-top: 25px; font-size: 0.9rem; }
-        .footer-links li { margin-bottom: 12px; }
-        .footer-links a:hover { color: var(--accent); padding-left: 5px; }
-
-        /* ================= RESPONSIVE MEDIA QUERIES ================= */
-        
-        /* Tablet & Mobile */
-        @media (max-width: 992px) {
-            .hero h1 { font-size: 3rem; }
-            .about-wrapper { grid-template-columns: 1fr; text-align: center; gap: 40px; }
-            .about-text { text-align: left; }
-            .sub-img { display: none; }
-            .main-img { width: 100%; }
-            .price-card.featured { transform: scale(1); }
-            .contact-container { flex-direction: column; }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
+        /* ================= IMPROVED FOOTER ================= */
+        footer {
+            background-color: var(--primary-dark);
+            color: #94a3b8;
+            padding-top: 80px;
+            position: relative;
+            border-top: 4px solid var(--accent); /* Adds a premium gold accent line */
         }
 
-        /* Mobile Only */
+        /* Optional: Background Pattern overlay for texture */
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 20%);
+            pointer-events: none;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* Better responsiveness */
+            gap: 50px;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Column 1: Brand */
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-desc {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            color: #cbd5e1;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-btn {
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s var(--ease);
+        }
+
+        .social-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(217, 119, 6, 0.3);
+        }
+
+        /* Headings for all columns */
+        .footer-heading {
+            color: white;
+            margin-bottom: 25px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        /* Links List */
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a i {
+            font-size: 0.8rem;
+            color: var(--accent);
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-links a:hover i {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Contact List in Footer */
+        .footer-contact li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #cbd5e1;
+        }
+
+        .footer-contact i {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        .footer-contact p {
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Copyright Bar */
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px 0 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-bottom-links a {
+            color: #64748b;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--accent);
+        }
+
         @media (max-width: 768px) {
-            .section-padding { padding: 60px 0; }
-            
-            /* Mobile Nav Logic */
-            .hamburger { display: block; }
-            
-            /* The Menu Panel */
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%; /* Hidden by default */
-                width: 80%;
-                max-width: 300px;
-                height: 100vh;
-                background: white;
+            .footer-bottom {
                 flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-                box-shadow: -10px 0 30px rgba(0,0,0,0.1);
-                padding: 20px;
+                text-align: center;
             }
-            
-            .nav-links.active { right: 0; }
-            
-            .nav-links a { 
-                color: var(--primary); 
-                font-size: 1.2rem; 
-                margin: 15px 0;
-            }
-
-            /* Cross Button Styles for Mobile */
-            .mobile-close-btn {
-                display: block;
-                position: absolute;
-                top: 25px;
-                right: 25px;
-                font-size: 2rem;
-                color: var(--primary);
-                cursor: pointer;
-            }
-            
-            /* Hero Adjustments */
-            .hero { text-align: center; padding: 0 20px; justify-content: center; }
-            .hero h1 { font-size: 2.5rem; }
-            .hero p { font-size: 1rem; margin: 0 auto 30px; }
-            .hero-btns { flex-direction: column; width: 100%; }
-            .btn { width: 100%; }
-
-            /* Grid Adjustments */
-            .grid-3 { grid-template-columns: 1fr; }
-            
-            /* Contact */
-            .contact-info, .contact-form { padding: 30px; }
-            
-            /* Footer */
-            .footer-grid { grid-template-columns: 1fr; text-align: center; }
         }
+
+        /* ================= FLOATING WHATSAPP ================= */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 2000;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); background-color: #20ba5a; }
+
+        /* ================= ANIMATIONS ================= */
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        
+        /* Reveal on Scroll Class */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
     </style>
 </head>
 <body>
 
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
     <nav id="navbar">
-        <div class="container nav-content">
-            <a href="#" class="logo"><i class="fas fa-book-open-reader"></i> ATHENA</a>
-            
-            <div class="hamburger" onclick="toggleMenu()">
-                <i class="fas fa-bars"></i>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-book-open-reader"></i> ATHENA
+            </a>
+
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link" onclick="toggleMenu()">Home</a>
+                <a href="#about" class="nav-link" onclick="toggleMenu()">About</a>
+                <a href="#facilities" class="nav-link" onclick="toggleMenu()">Facilities</a>
+                <a href="#pricing" class="nav-link" onclick="toggleMenu()">Membership</a>
+                <a href="#contact" class="nav-link" onclick="toggleMenu()">Contact</a>
+                <a href="#contact" class="btn btn-primary" onclick="toggleMenu()" style="width: fit-content;">Book Seat</a>
             </div>
 
-            <div class="nav-links" id="navLinks">
-                <div class="mobile-close-btn" onclick="toggleMenu()">
-                    <i class="fas fa-times"></i>
-                </div>
-                
-                <a href="#home" onclick="toggleMenu()">Home</a>
-                <a href="#about" onclick="toggleMenu()">About</a>
-                <a href="#amenities" onclick="toggleMenu()">Facilities</a>
-                <a href="#pricing" onclick="toggleMenu()">Plans</a>
-                <a href="#contact" onclick="toggleMenu()" class="btn btn-primary" style="margin: 0;">Book Seat</a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
             </div>
         </div>
     </nav>
 
     <section id="home" class="hero">
         <div class="container">
-            <div style="max-width: 800px; margin: 0 auto;">
-                <h1>Cultivate Your <br><span style="color: var(--accent); font-style: italic;">Intellect</span> in Silence.</h1>
-                <p>Hisar's most premium study space. Fully soundproof, ergonomic seating, and high-speed internet designed for serious aspirants.</p>
+            <div class="hero-content">
+                <span class="hero-tag">Located in Hisar, Haryana</span>
+                <h1>Cultivate Your <br> Intellect in <span class="text-accent">Silence.</span></h1>
+                <p>A sophisticated sanctuary designed for serious aspirants, readers, and professionals. Experience distraction-free focus in the heart of Model Town.</p>
                 <div class="hero-btns">
-                    <a href="#contact" class="btn btn-primary">Reserve Seat</a>
-                    <a href="#amenities" class="btn btn-outline">View Facilities</a>
+                    <a href="#contact" class="btn btn-primary">Reserve Your Seat</a>
+                    <a href="#facilities" class="btn btn-outline">Explore Facilities</a>
                 </div>
             </div>
         </div>
     </section>
 
+    <div class="stats-strip">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h4>500+</h4>
+                    <p>Books Available</p>
+                </div>
+                <div class="stat-item">
+                    <h4>24/7</h4>
+                    <p>Open Access</p>
+                </div>
+                <div class="stat-item">
+                    <h4>100%</h4>
+                    <p>Soundproof</p>
+                </div>
+                <div class="stat-item">
+                    <h4>120</h4>
+                    <p>Premium Seats</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <section id="about" class="section-padding">
         <div class="container">
-            <div class="about-wrapper">
-                <div class="about-img-group">
-                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Library" class="main-img">
-                    <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Detail" class="sub-img">
+            <div class="about-grid">
+                <div class="about-img-wrapper reveal">
+                    <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Library Interior" class="about-img-main">
+                    <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Detail" class="about-img-small">
                 </div>
-                <div class="about-text">
-                    <div class="section-header" style="text-align: left; margin: 0 0 30px 0;">
+                <div class="reveal">
+                    <div class="section-header" style="text-align: left; margin-bottom: 30px;">
                         <h3>Who We Are</h3>
-                        <h2>A Sanctuary for Ambition</h2>
+                        <h2>A Sanctuary for Your Ambition</h2>
                     </div>
-                    <p style="margin-bottom: 25px; color: var(--text-gray); font-size: 1.05rem;">
-                        Studying at home brings distractions. Athena Library offers a disciplined environment that compels you to study. We ensure every minute you spend here is productive.
+                    <p style="margin-bottom: 25px; font-size: 1.1rem;">
+                        Studying at home often comes with unavoidable distractions. Athena Library provides a disciplined, professional environment that compels you to study.
                     </p>
-                    <ul class="check-list">
-                        <li><i class="fas fa-check"></i> <span><strong>Pin-Drop Silence:</strong> Strict no-noise policy enforced.</span></li>
-                        <li><i class="fas fa-check"></i> <span><strong>Ergonomic Comfort:</strong> Chairs designed for 12hr sittings.</span></li>
-                        <li><i class="fas fa-check"></i> <span><strong>Power Backup:</strong> 24/7 Generator support.</span></li>
+                    <p style="margin-bottom: 30px; color: var(--text-light);">
+                        Whether you are preparing for UPSC, NEET, CA, or simply need a quiet place to read, our ergonomically designed spaces ensure your focus remains unbroken.
+                    </p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Strict No-Noise Policy</li>
+                        <li><i class="fas fa-check"></i> Ergonomic Godrej Seating</li>
+                        <li><i class="fas fa-check"></i> Power Backup Generator</li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="amenities" class="section-padding" style="background: var(--bg-light);">
+    <section id="facilities" class="section-padding bg-gray">
         <div class="container">
-            <div class="section-header">
-                <h3>Facilities</h3>
+            <div class="section-header text-center reveal">
+                <h3>Amenities</h3>
                 <h2>Curated for Focus</h2>
             </div>
-            <div class="grid-3">
-                <div class="card-box">
-                    <div class="icon-box"><i class="fas fa-wifi"></i></div>
+            <div class="facilities-grid">
+                <div class="facility-card reveal">
+                    <i class="fas fa-wifi facility-icon"></i>
                     <h4>5G Wi-Fi</h4>
-                    <p style="color: #64748b; font-size: 0.95rem;">Dedicated leased line for interruption-free video lectures.</p>
+                    <p class="text-light">Dedicated leased line ensuring seamless video lectures.</p>
                 </div>
-                <div class="card-box">
-                    <div class="icon-box"><i class="fas fa-snowflake"></i></div>
+                <div class="facility-card reveal">
+                    <i class="fas fa-snowflake facility-icon"></i>
                     <h4>Centralized AC</h4>
-                    <p style="color: #64748b; font-size: 0.95rem;">Perfect temperature control for all weather conditions.</p>
+                    <p class="text-light">Temperature controlled environment for all seasons.</p>
                 </div>
-                <div class="card-box">
-                    <div class="icon-box"><i class="fas fa-lock"></i></div>
-                    <h4>Personal Locker</h4>
-                    <p style="color: #64748b; font-size: 0.95rem;">Secure storage for your books, helmet and laptop.</p>
-                </div>
-                <div class="card-box">
-                    <div class="icon-box"><i class="fas fa-coffee"></i></div>
+                <div class="facility-card reveal">
+                    <i class="fas fa-mug-hot facility-icon"></i>
                     <h4>Cafeteria</h4>
-                    <p style="color: #64748b; font-size: 0.95rem;">Tea, coffee and snacks available for break time.</p>
+                    <p class="text-light">Unlimited tea, coffee, and snacks for your breaks.</p>
                 </div>
-                <div class="card-box">
-                    <div class="icon-box"><i class="fas fa-newspaper"></i></div>
+                <div class="facility-card reveal">
+                    <i class="fas fa-newspaper facility-icon"></i>
                     <h4>Newspapers</h4>
-                    <p style="color: #64748b; font-size: 0.95rem;">The Hindu, Indian Express and monthly magazines.</p>
+                    <p class="text-light">The Hindu, Indian Express, and monthly magazines.</p>
                 </div>
-                <div class="card-box">
-                    <div class="icon-box"><i class="fas fa-video"></i></div>
+                <div class="facility-card reveal">
+                    <i class="fas fa-lock facility-icon"></i>
+                    <h4>Personal Locker</h4>
+                    <p class="text-light">Secure storage for your books and laptop.</p>
+                </div>
+                <div class="facility-card reveal">
+                    <i class="fas fa-video facility-icon"></i>
                     <h4>CCTV Secure</h4>
-                    <p style="color: #64748b; font-size: 0.95rem;">24/7 surveillance for safety and security.</p>
+                    <p class="text-light">24/7 surveillance for your complete safety.</p>
                 </div>
             </div>
         </div>
@@ -465,97 +864,103 @@
 
     <section id="pricing" class="section-padding">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header text-center reveal">
                 <h3>Membership</h3>
                 <h2>Flexible Plans</h2>
             </div>
-            <div class="grid-3">
-                <div class="card-box price-card">
-                    <div>
-                        <h4>Part Time</h4>
-                        <div class="price-amount">₹700</div>
-                        <p style="margin-bottom: 20px; color: #64748b;">5 Hours Access / Day</p>
-                        <ul class="check-list" style="font-size: 0.9rem;">
-                            <li><i class="fas fa-check"></i> WiFi Access</li>
-                            <li><i class="fas fa-check"></i> Reserved Seat</li>
-                        </ul>
-                    </div>
-                    <button class="btn btn-outline" style="color: var(--primary); border-color: #e2e8f0; width: 100%; margin-top: 20px;">Select</button>
+            <div class="pricing-grid">
+                <div class="price-card reveal">
+                    <h4>Part Time</h4>
+                    <div class="price">₹700<span>/mo</span></div>
+                    <p class="text-gray" style="margin-bottom: 20px;">5 Hours Access / Day</p>
+                    <ul class="card-features">
+                        <li><i class="fas fa-check"></i> WiFi Access</li>
+                        <li><i class="fas fa-check"></i> Reserved Seat</li>
+                        <li><i class="fas fa-check"></i> RO Water</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" style="color: var(--primary-dark); border-color: #e2e8f0;">Choose Plan</a>
                 </div>
 
-                <div class="card-box price-card featured">
-                    <div>
-                        <div style="background: var(--accent); color: white; padding: 5px 15px; font-size: 0.8rem; font-weight: bold; border-radius: 20px; display: inline-block; margin-bottom: 15px;">MOST POPULAR</div>
-                        <h4>Full Day</h4>
-                        <div class="price-amount">₹1200</div>
-                        <p style="margin-bottom: 20px; color: rgba(255,255,255,0.8);">12 Hours Access / Day</p>
-                        <ul class="check-list" style="font-size: 0.9rem;">
-                            <li><i class="fas fa-check"></i> High Speed WiFi</li>
-                            <li><i class="fas fa-check"></i> Personal Locker</li>
-                            <li><i class="fas fa-check"></i> Newspaper Access</li>
-                        </ul>
-                    </div>
-                    <button class="btn btn-primary" style="width: 100%; border: 2px solid white; background: white; color: var(--accent); margin-top: 20px;">Select Plan</button>
+                <div class="price-card featured reveal">
+                    <div style="background: var(--accent); color: white; padding: 5px 15px; font-size: 0.8rem; font-weight: bold; border-radius: 20px; position: absolute; top: -15px; left: 50%; transform: translateX(-50%);">MOST POPULAR</div>
+                    <h4>Full Day</h4>
+                    <div class="price">₹1200<span>/mo</span></div>
+                    <p class="text-gray" style="margin-bottom: 20px; color: #cbd5e1;">12 Hours Access / Day</p>
+                    <ul class="card-features">
+                        <li><i class="fas fa-check"></i> High Speed WiFi</li>
+                        <li><i class="fas fa-check"></i> Personal Locker</li>
+                        <li><i class="fas fa-check"></i> Newspaper Access</li>
+                        <li><i class="fas fa-check"></i> Priority Support</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="background: white; color: var(--accent); box-shadow: none;">Choose Plan</a>
                 </div>
 
-                <div class="card-box price-card">
-                    <div>
-                        <h4>Executive</h4>
-                        <div class="price-amount">₹1600</div>
-                        <p style="margin-bottom: 20px; color: #64748b;">24/7 Access + Desk</p>
-                        <ul class="check-list" style="font-size: 0.9rem;">
-                            <li><i class="fas fa-check"></i> Fixed Dedicated Desk</li>
-                            <li><i class="fas fa-check"></i> Discussion Room</li>
-                            <li><i class="fas fa-check"></i> Priority Support</li>
-                        </ul>
-                    </div>
-                    <button class="btn btn-outline" style="color: var(--primary); border-color: #e2e8f0; width: 100%; margin-top: 20px;">Select</button>
+                <div class="price-card reveal">
+                    <h4>Executive</h4>
+                    <div class="price">₹1600<span>/mo</span></div>
+                    <p class="text-gray" style="margin-bottom: 20px;">24/7 Access</p>
+                    <ul class="card-features">
+                        <li><i class="fas fa-check"></i> Fixed Dedicated Desk</li>
+                        <li><i class="fas fa-check"></i> Discussion Room</li>
+                        <li><i class="fas fa-check"></i> Overnight Access</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" style="color: var(--primary-dark); border-color: #e2e8f0;">Choose Plan</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="contact" class="section-padding" style="background: var(--bg-light);">
+    <section id="contact" class="section-padding bg-gray">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header text-center reveal">
                 <h3>Contact</h3>
                 <h2>Visit Us Today</h2>
             </div>
-            <div class="contact-container">
+            <div class="contact-box reveal">
                 <div class="contact-info">
-                    <h3 style="font-family: var(--font-head); font-size: 2rem; margin-bottom: 20px;">Get in Touch</h3>
-                    <p style="margin-bottom: 40px; opacity: 0.8;">We offer a 2-day free demo. Come experience the silence.</p>
+                    <h3 style="color: white; font-size: 2rem; margin-bottom: 20px; text-transform: none; letter-spacing: 0;">Get in Touch</h3>
+                    <p style="margin-bottom: 40px; opacity: 0.9;">We offer a 2-day free demo. Come experience the difference.</p>
                     
-                    <div style="margin-bottom: 25px; display: flex; align-items: center; gap: 15px;">
-                        <i class="fas fa-map-marker-alt" style="color: var(--accent); font-size: 1.2rem;"></i>
-                        <span>Model Town, Near Red Square Market, Hisar</span>
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4 style="color: white; font-size: 1.1rem; margin-bottom: 5px;">Location</h4>
+                            <p style="color: #cbd5e1;">Model Town, Near Red Square Market, Hisar, Haryana</p>
+                        </div>
                     </div>
-                    <div style="margin-bottom: 25px; display: flex; align-items: center; gap: 15px;">
-                        <i class="fas fa-phone" style="color: var(--accent); font-size: 1.2rem;"></i>
-                        <span>+91 98765 43210</span>
+                    <div class="contact-detail">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4 style="color: white; font-size: 1.1rem; margin-bottom: 5px;">Call Us</h4>
+                            <p style="color: #cbd5e1;">+91 98765 43210</p>
+                        </div>
                     </div>
-                    <div style="margin-bottom: 25px; display: flex; align-items: center; gap: 15px;">
-                        <i class="fas fa-envelope" style="color: var(--accent); font-size: 1.2rem;"></i>
-                        <span>info@athena.com</span>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4 style="color: white; font-size: 1.1rem; margin-bottom: 5px;">Email</h4>
+                            <p style="color: #cbd5e1;">info@athena.com</p>
+                        </div>
                     </div>
                 </div>
+
                 <div class="contact-form">
                     <form>
                         <div class="form-group">
-                            <input type="text" placeholder="Your Name">
+                            <input type="text" class="form-control" placeholder="Your Name" required>
                         </div>
                         <div class="form-group">
-                            <input type="tel" placeholder="Phone Number">
+                            <input type="tel" class="form-control" placeholder="Phone Number" required>
                         </div>
                         <div class="form-group">
-                            <select>
+                            <select class="form-control">
                                 <option>Select Plan</option>
                                 <option>Part Time</option>
                                 <option>Full Day</option>
                                 <option>Executive</option>
                             </select>
                         </div>
-                        <button type="button" class="btn btn-primary" style="width: 100%;">Book Demo</button>
+                        <button type="button" class="btn btn-primary" style="width: 100%;">Book Free Demo</button>
                     </form>
                 </div>
             </div>
@@ -565,50 +970,115 @@
     <footer>
         <div class="container">
             <div class="footer-grid">
+                
                 <div>
-                    <div class="logo" style="margin-bottom: 20px;"><i class="fas fa-book-open-reader"></i> ATHENA</div>
-                    <p style="font-size: 0.95rem; line-height: 1.6;">Dedicated to providing the best study environment for students in Hisar. Join us to achieve your dreams.</p>
-                </div>
-                <div>
-                    <h4 style="color: white; margin-bottom: 20px;">Quick Links</h4>
-                    <ul class="footer-links">
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#amenities">Facilities</a></li>
-                        <li><a href="#pricing">Plans</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 style="color: white; margin-bottom: 20px;">Connect</h4>
-                    <div style="display: flex; gap: 15px;">
-                        <a href="#" style="font-size: 1.2rem; background: rgba(255,255,255,0.1); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%;"><i class="fab fa-instagram"></i></a>
-                        <a href="#" style="font-size: 1.2rem; background: rgba(255,255,255,0.1); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%;"><i class="fab fa-facebook"></i></a>
-                        <a href="#" style="font-size: 1.2rem; background: rgba(255,255,255,0.1); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%;"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="footer-logo">
+                        <i class="fas fa-book-open-reader text-accent"></i> ATHENA
+                    </a>
+                    <p class="footer-desc">
+                        A premium sanctuary for serious aspirants in Hisar. 
+                        We provide the silence you need to build the future you deserve.
+                    </p>
+                    <div class="social-icons">
+                        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-btn"><i class="fas fa-map-marked-alt"></i></a>
                     </div>
                 </div>
+
+                <div>
+                    <div class="footer-heading">Quick Links</div>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#facilities"><i class="fas fa-chevron-right"></i> Facilities</a></li>
+                        <li><a href="#pricing"><i class="fas fa-chevron-right"></i> Membership Plans</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Book a Seat</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="footer-heading">Contact Us</div>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <p style="color: white; margin-bottom: 5px; font-weight: 500;">Athena Library</p>
+                                <p>Model Town, Near Red Square Market,<br>Hisar, Haryana 125001</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <p>+91 98765 43210<br><span style="font-size: 0.85rem; color: #64748b;">(Mon-Sun: 8am - 8pm)</span></p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="footer-heading">Library Hours</div>
+                    <ul class="footer-contact">
+                        <li style="align-items: center;">
+                            <i class="far fa-clock"></i>
+                            <div>
+                                <p style="color: white; font-weight: 500;">Regular Shift</p>
+                                <p>6:00 AM - 10:00 PM</p>
+                            </div>
+                        </li>
+                        <li style="align-items: center;">
+                            <i class="fas fa-moon"></i>
+                            <div>
+                                <p style="color: white; font-weight: 500;">Night Shift</p>
+                                <p>10:00 PM - 6:00 AM</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
             </div>
+
             <div class="footer-bottom">
-                &copy; 2023 Athena Library Hisar. All rights reserved.
+                <div class="copyright">
+                    &copy; 2024 Athena Library Hisar. All rights reserved.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Rules</a>
+                </div>
             </div>
         </div>
     </footer>
 
     <script>
-        // Sticky Navbar Script
+        // Sticky Navbar
         window.addEventListener('scroll', function() {
             const nav = document.getElementById('navbar');
-            if (window.scrollY > 0) {
+            if (window.scrollY > 50) {
                 nav.classList.add('scrolled');
             } else {
                 nav.classList.remove('scrolled');
             }
         });
 
-        // Mobile Menu Toggle Script
+        // Mobile Menu Toggle
         function toggleMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('active');
+            const navMenu = document.getElementById('navMenu');
+            const overlay = document.getElementById('overlay');
+            navMenu.classList.toggle('active');
+            overlay.classList.toggle('active');
         }
+
+        // Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
     </script>
 </body>
 </html>
